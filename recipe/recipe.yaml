@@ -1,6 +1,6 @@
 context:
-  version: "0.12.0"
-  build_number: 3
+  version: "0.15.0"
+  build_number: 0
   # see github.com/conda-forge/conda-forge.github.io/issues/1059 for naming discussion
   proc_type: ${{ "cuda" ~ cuda_compiler_version | version_to_buildstring if cuda_compiler_version != "None" else "cpu" }}
   # we don't want to leave random substitution left-overs; use naming of CUDA 12 for CPU variant
@@ -12,7 +12,7 @@ recipe:
 
 source:
   - url: https://github.com/tinygrad/tinygrad/archive/refs/tags/v${{ version }}.tar.gz
-    sha256: 5bddedec6fcf4e963a957c270532599ccab798f41dfb335f00abe9c4b291cf9c
+    sha256: 374780e5ab5f5271728e4a696d109764dd105070d70e063e137e1bd866d8e27a
     patches:
       # search CONDA_PREFIX first, esp. for llvmdev/clangdev/CUDA
       - patches/0001-look-for-libraries-in-PREFIX-first.patch
